@@ -1,0 +1,131 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": 3,
+   "id": "148e9b41-52e1-4d50-9d2f-04b5609ca3f7",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "{'P1001': {'average_rating': 5.0, 'class': 'Excellent'}, 'P1002': {'average_rating': 2, 'class': 'Poor'}}\n"
+     ]
+    }
+   ],
+   "source": [
+    "# Fixed dataset\n",
+    "raw_reviews = [\n",
+    "    {'source': 'web',\n",
+    "     'payload': {'product_id': 'P1001', 'user_id': 'U100',\n",
+    "                 'rating': 5, 'verified_purchase': True}},\n",
+    "    {'source': 'mobile',\n",
+    "     'payload': {'product_id': 'P1001', 'user_id': 'U101',\n",
+    "                 'rating': 4, 'verified_purchase': False}},\n",
+    "    {'source': 'third_party',\n",
+    "     'payload': {'product_id': 'P1002', 'user_id': 'U102',\n",
+    "                 'rating': 2, 'verified_purchase': True}},\n",
+    "]\n",
+    "\n",
+    "# ---------- Extract ----------\n",
+    "r1 = raw_reviews[0]['payload']\n",
+    "r2 = raw_reviews[1]['payload']\n",
+    "r3 = raw_reviews[2]['payload']\n",
+    "\n",
+    "# ---------- Transform: keep only verified purchases ----------\n",
+    "if r1['verified_purchase']:\n",
+    "    rev1 = r1\n",
+    "else:\n",
+    "    rev1 = None\n",
+    "\n",
+    "if r2['verified_purchase']:\n",
+    "    rev2 = r2\n",
+    "else:\n",
+    "    rev2 = None\n",
+    "\n",
+    "if r3['verified_purchase']:\n",
+    "    rev3 = r3\n",
+    "else:\n",
+    "    rev3 = None\n",
+    "\n",
+    "# ---------- Load / Calculate averages ----------\n",
+    "# Product P1001\n",
+    "if rev1 and rev1['product_id'] == 'P1001':\n",
+    "    p1001_total = rev1['rating']\n",
+    "    p1001_count = 1\n",
+    "else:\n",
+    "    p1001_total = 0\n",
+    "    p1001_count = 0\n",
+    "\n",
+    "if rev2 and rev2['product_id'] == 'P1001':  #Condition rev1 and rev1['product_id'] == 'P1001' → True because rev1 exists and its product_id is 'P1001'.\n",
+    "                                            #So we execute the if branch. \n",
+    "    p1001_total += rev2['rating']\n",
+    "    p1001_count += 1\n",
+    "\n",
+    "if p1001_count > 0:\n",
+    "    avg_p1001 = p1001_total / p1001_count\n",
+    "else:\n",
+    "    avg_p1001 = 0\n",
+    "\n",
+    "# Product P1002\n",
+    "if rev3 and rev3['product_id'] == 'P1002':\n",
+    "    avg_p1002 = rev3['rating']\n",
+    "else:\n",
+    "    avg_p1002 = 0\n",
+    "\n",
+    "# ---------- Classification ----------\n",
+    "if avg_p1001 >= 4.5:\n",
+    "    class1 = \"Excellent\"\n",
+    "elif avg_p1001 > 3.5:\n",
+    "    class1 = \"Good\"\n",
+    "else:\n",
+    "    class1 = \"Poor\"\n",
+    "\n",
+    "if avg_p1002 >= 4.5:\n",
+    "    class2 = \"Excellent\"\n",
+    "elif avg_p1002 > 3.5:\n",
+    "    class2 = \"Good\"\n",
+    "else:\n",
+    "    class2 = \"Poor\"\n",
+    "\n",
+    "# Final dictionay\n",
+    "result = {\n",
+    "    'P1001': {'average_rating': avg_p1001, 'class': class1},\n",
+    "    'P1002': {'average_rating': avg_p1002, 'class': class2}\n",
+    "}\n",
+    "\n",
+    "print(result)\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "f632b471-353a-486f-878f-e0f6353f9818",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.13.5"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
